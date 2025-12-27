@@ -1,0 +1,245 @@
+{\rtf1\ansi\ansicpg950\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-TW">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\
+    <title>\uc0\u21271 \u28023 \u36947 \u20908 \u26085 \u32000 \u34892  2026</title>\
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>\
+    <script src="https://cdn.tailwindcss.com"></script>\
+    <script src="https://unpkg.com/lucide@latest"></script>\
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">\
+    <style>\
+        body \{ font-family: 'Noto Sans TC', sans-serif; background-color: #f0f4f8; \}\
+        .glass-morphism \{ background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); \}\
+        .hide-scrollbar::-webkit-scrollbar \{ display: none; \}\
+        .tab-active \{ color: #2563eb; border-bottom: 3px solid #2563eb; \}\
+        .snow-bg \{ background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%); \}\
+        .flight-card \{ background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; \}\
+    </style>\
+</head>\
+<body class="max-w-md mx-auto shadow-2xl min-h-screen snow-bg pb-20">\
+\
+    <div id="app">\
+        <header class="relative h-[220px] overflow-hidden">\
+            <img src="https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=1920&q=80" \
+                 class="w-full h-full object-cover" alt="Hokkaido">\
+            <div class="absolute inset-0 bg-black/30"></div>\
+            <div class="absolute bottom-12 left-6 text-white">\
+                <h1 class="text-2xl font-bold tracking-widest">\uc0\u21271 \u28023 \u36947 \u20908 \u26085 \u32000 \u34892 </h1>\
+                <p class="text-sm opacity-80">2026.01.11 - 01.16</p>\
+            </div>\
+\
+            <nav class="absolute bottom-0 right-4 glass-morphism rounded-t-xl flex gap-6 px-6 py-2 shadow-lg">\
+                <button v-for="tab in tabs" :key="tab.id" @click="activeTab = tab.id"\
+                        :class="['flex flex-col items-center gap-1 transition', activeTab === tab.id ? 'text-blue-600' : 'text-gray-400']">\
+                    <i :data-lucide="tab.icon" class="w-5 h-5"></i>\
+                </button>\
+            </nav>\
+        </header>\
+\
+        <main class="p-4">\
+            \
+            <section v-if="activeTab === 'itinerary'">\
+                <div class="flex gap-4 overflow-x-auto hide-scrollbar py-4 mb-4">\
+                    <div v-for="day in schedule" :key="day.date" \
+                         @click="selectedDay = day"\
+                         :class="['flex flex-col items-center min-w-[60px] p-2 rounded-2xl transition', \
+                                  selectedDay.date === day.date ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-500']">\
+                        <span class="text-xs font-bold uppercase">\{\{ day.weekday \}\}</span>\
+                        <span class="text-xl font-bold">\{\{ day.dayNum \}\}</span>\
+                    </div>\
+                </div>\
+\
+                <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-4 mb-6 flex items-center justify-between">\
+                    <div class="flex items-center gap-3">\
+                        <i data-lucide="cloud-snow" class="text-blue-500 w-8 h-8"></i>\
+                        <div>\
+                            <p class="text-xs text-gray-500">\uc0\u20170 \u26085 \u22825 \u27683 \u38928 \u28204 </p>\
+                            <p class="font-bold text-gray-800">-2\'b0C / -8\'b0C</p>\
+                        </div>\
+                    </div>\
+                    <span class="text-xs bg-white/80 px-2 py-1 rounded-full text-blue-600">\uc0\u39636 \u24863  -12\'b0C</span>\
+                </div>\
+\
+                <div class="space-y-6 relative">\
+                    <div v-for="(item, index) in selectedDay.items" :key="index" class="relative">\
+                        <div v-if="index > 0" class="flex flex-col items-center my-2 ml-10 opacity-40">\
+                            <div class="w-0.5 h-6 bg-blue-300"></div>\
+                            <div class="flex items-center gap-2 text-[10px] text-blue-800">\
+                                <i :data-lucide="item.transportMode || 'bus'" class="w-3 h-3"></i>\
+                                <span>\{\{ item.travelTime || '30' \}\} min</span>\
+                            </div>\
+                            <div class="w-0.5 h-6 bg-blue-300"></div>\
+                        </div>\
+\
+                        <div :class="[item.type === 'flight' ? 'flight-card' : 'bg-white text-gray-800']" \
+                             class="rounded-2xl p-4 shadow-sm border border-gray-100 flex gap-4 items-start active:scale-95 transition"\
+                             @click="openMap(item.name)">\
+                            <div class="p-2 rounded-xl" :class="item.type === 'flight' ? 'bg-white/20' : 'bg-blue-50'">\
+                                <i :data-lucide="getIcon(item.type)" :class="item.type === 'flight' ? 'text-white' : 'text-blue-500'" class="w-5 h-5"></i>\
+                            </div>\
+                            <div class="flex-1">\
+                                <div class="flex justify-between items-start">\
+                                    <h3 class="font-bold text-lg leading-tight">\{\{ item.name \}\}</h3>\
+                                    <span v-if="item.time" class="text-xs opacity-70">\{\{ item.time \}\}</span>\
+                                </div>\
+                                <p v-if="item.note" class="text-xs mt-1 opacity-80">\{\{ item.note \}\}</p>\
+                                <div v-if="item.price" class="mt-2 text-xs font-medium">\uc0\u38272 \u31080 \u65306 \{\{ item.price \}\}</div>\
+                            </div>\
+                            <i data-lucide="navigation" class="w-4 h-4 opacity-40"></i>\
+                        </div>\
+                    </div>\
+                </div>\
+            </section>\
+\
+            <section v-if="activeTab === 'info'" class="space-y-6">\
+                <h2 class="text-xl font-bold text-blue-900 px-2">\uc0\u33322 \u29677 \u26126 \u32048 </h2>\
+                \
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">\
+                    <div class="flex justify-between items-center mb-4">\
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-bold">\uc0\u21435 \u31243  | 1/11</span>\
+                        <span class="text-blue-800 font-bold">TWD 9,191</span>\
+                    </div>\
+                    <div class="flex justify-between items-center text-center">\
+                        <div>\
+                            <p class="text-3xl font-bold">02:55</p>\
+                            <p class="text-xs text-gray-400">TPE T1</p>\
+                        </div>\
+                        <div class="flex-1 px-4">\
+                            <p class="text-[10px] text-gray-400">5 \uc0\u23567 \u26178  35 \u20998 </p>\
+                            <div class="h-[1px] bg-gray-200 w-full relative">\
+                                <i data-lucide="plane" class="w-3 h-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 rotate-90"></i>\
+                            </div>\
+                            <p class="text-[10px] text-orange-500 font-bold mt-1">1\uc0\u27425 \u20572 \u30041 \u65306 \u21517 \u21476 \u23627 </p>\
+                        </div>\
+                        <div>\
+                            <p class="text-3xl font-bold">09:30</p>\
+                            <p class="text-xs text-gray-400">SDJ</p>\
+                        </div>\
+                    </div>\
+                    <div class="mt-6 pt-4 border-t border-dashed border-gray-100 flex items-center gap-2 text-xs text-gray-500">\
+                        <i data-lucide="luggage" class="w-4 h-4 text-emerald-500"></i>\
+                        <span>\uc0\u35351 \u36939 \u34892 \u26446 \u24050 \u21547  | \u27138 \u26691 \u33322 \u31354  & \u20840 \u26085 \u31354 </span>\
+                    </div>\
+                </div>\
+\
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">\
+                    <div class="flex justify-between items-center mb-4">\
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-bold">\uc0\u22238 \u31243  | 1/16</span>\
+                    </div>\
+                    <div class="flex justify-between items-center text-center">\
+                        <div>\
+                            <p class="text-3xl font-bold">18:40</p>\
+                            <p class="text-xs text-gray-400">CTS I</p>\
+                        </div>\
+                        <div class="flex-1 px-4">\
+                            <p class="text-[10px] text-gray-400">4 \uc0\u23567 \u26178  35 \u20998 </p>\
+                            <div class="h-[1px] bg-gray-200 w-full relative">\
+                                <i data-lucide="plane" class="w-3 h-3 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-300 rotate-90"></i>\
+                            </div>\
+                            <p class="text-[10px] text-emerald-500 font-bold mt-1">\uc0\u30452 \u39131 </p>\
+                        </div>\
+                        <div>\
+                            <p class="text-3xl font-bold">22:15</p>\
+                            <p class="text-xs text-gray-400">TPE T1</p>\
+                        </div>\
+                    </div>\
+                    <div class="mt-4 flex items-center justify-between text-xs text-gray-400">\
+                        <span>\uc0\u37239 \u33322  TR893 | 787-800</span>\
+                        <div class="flex gap-2">\
+                            <i data-lucide="wifi" class="w-3 h-3"></i>\
+                            <i data-lucide="zap" class="w-3 h-3"></i>\
+                        </div>\
+                    </div>\
+                </div>\
+            </section>\
+\
+            <section v-if="activeTab === 'shopping'" class="p-4 text-center">\
+                <i data-lucide="shopping-bag" class="w-12 h-12 mx-auto text-gray-300 mb-2"></i>\
+                <p class="text-gray-500">\uc0\u23578 \u26410 \u26032 \u22686 \u36092 \u29289 \u28165 \u21934 </p>\
+            </section>\
+\
+            <section v-if="activeTab === 'cost'" class="p-4 text-center">\
+                <i data-lucide="wallet" class="w-12 h-12 mx-auto text-gray-300 mb-2"></i>\
+                <p class="text-gray-500">\uc0\u32317 \u33457 \u36027 \u32113 \u35336 \u32113 \u35336 \u20013 </p>\
+            </section>\
+\
+        </main>\
+\
+        <button v-if="activeTab === 'itinerary'" class="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 text-white rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition">\
+            <i data-lucide="plus" class="w-8 h-8"></i>\
+        </button>\
+\
+    </div>\
+\
+    <script>\
+        const \{ createApp, ref, onMounted, updated \} = Vue;\
+\
+        createApp(\{\
+            setup() \{\
+                const activeTab = ref('itinerary');\
+                const tabs = [\
+                    \{ id: 'itinerary', icon: 'calendar-days' \},\
+                    \{ id: 'info', icon: 'info' \},\
+                    \{ id: 'shopping', icon: 'shopping-cart' \},\
+                    \{ id: 'cost', icon: 'pie-chart' \}\
+                ];\
+\
+                const schedule = [\
+                    \{ \
+                        date: '2026-01-11', weekday: 'Sun', dayNum: '11', \
+                        items: [\
+                            \{ type: 'flight', name: '\uc0\u21488 \u21271  \u9992  \u20185 \u21488 ', time: '02:55 - 09:30', note: '\u25269 \u36948 \u24460 \u21069 \u24448 \u24066 \u21312 ', transportMode: 'plane' \},\
+                            \{ type: 'spot', name: '\uc0\u20185 \u21488 \u24066 \u21312 \u24033 \u31150 ', note: '\u38738 \u33865 \u36890 \u12289 \u23450 \u31146 \u23546 \u36890 \u12289 \u29790 \u40179 \u27583 ', transportMode: 'bus' \},\
+                            \{ type: 'food', name: '\uc0\u20185 \u21488 \u31449 \u29275 \u33292 ', note: '\u25512 \u34214 \u65306 \u21892 \u27835 \u37070 \u25110 \u21033 \u20037 ', transportMode: 'walk' \}\
+                        ]\
+                    \},\
+                    \{ \
+                        date: '2026-01-12', weekday: 'Mon', dayNum: '12', \
+                        items: [\
+                            \{ type: 'stay', name: '\uc0\u37504 \u23665 \u28331 \u27849  \u21476 \u23665 \u38307 ', note: '13:02 \u20185 \u21488 \u31449 \u25645  JR \u20185 \u23665 \u32218 ', transportMode: 'train' \},\
+                            \{ type: 'spot', name: '\uc0\u28331 \u27849 \u34903 \u22812 \u26223 ', note: '\u22823 \u27491 \u28010 \u28459 \u39080 \u26684 \u25293 \u29031 ', transportMode: 'walk' \}\
+                        ]\
+                    \},\
+                    \{ \
+                        date: '2026-01-13', weekday: 'Tue', dayNum: '13', \
+                        items: [\
+                            \{ type: 'flight', name: '\uc0\u20185 \u21488  \u9992  \u26413 \u24140 ', time: '16:35 - 17:55', note: '\u25645 \u20056  Peach \u27138 \u26691 \u33322 \u31354 ', transportMode: 'plane' \},\
+                            \{ type: 'stay', name: '\uc0\u26413 \u24140 \u24066 \u21312 \u39151 \u24215 ', note: '\u20837 \u20303  Check-in', transportMode: 'train' \}\
+                        ]\
+                    \}\
+                ];\
+\
+                const selectedDay = ref(schedule[0]);\
+\
+                const getIcon = (type) => \{\
+                    const icons = \{\
+                        flight: 'plane',\
+                        spot: 'map-pin',\
+                        food: 'utensils',\
+                        stay: 'home',\
+                        shop: 'shopping-bag'\
+                    \};\
+                    return icons[type] || 'circle';\
+                \};\
+\
+                const openMap = (query) => \{\
+                    window.open(`https://www.google.com/maps/search/?api=1&query=$\{encodeURIComponent(query)\}`, '_blank');\
+                \};\
+\
+                onMounted(() => lucide.createIcons());\
+                updated(() => lucide.createIcons());\
+\
+                return \{ activeTab, tabs, schedule, selectedDay, getIcon, openMap \};\
+            \}\
+        \}).mount('#app');\
+    </script>\
+</body>\
+</html>}
